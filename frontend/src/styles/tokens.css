@@ -1,0 +1,26 @@
+:root {
+  --color-primary: #2f7d4f; /* verde manjericão */
+  --color-primary-dark: #22603b;
+  --color-bg: #f5f9f5;
+  --color-surface: #ffffff;
+  --color-text: #1d2b22;
+  --color-text-muted: #5c6e62;
+  --color-border: #d9e6dc;
+  --color-danger: #b3261e;
+  --color-danger-bg: #fbeceb;
+  --color-info-bg: #ebf3ed;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #e1f0e5; /* fundo de etiquetas, avatar e itens ativos */
+  --color-danger-dark: #8f1e18;
+  --color-overlay: rgb(29 43 34 / 0.45); /* fundo escuro atrás das janelas de confirmação */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --max-width: 1100px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --shadow-card: 0 1px 2px rgb(29 43 34 / 0.06), 0 8px 24px rgb(29 43 34 / 0.08);
+  --shadow-hover: 0 2px 4px rgb(29 43 34 / 0.08), 0 14px 32px rgb(29 43 34 / 0.12);
+}
