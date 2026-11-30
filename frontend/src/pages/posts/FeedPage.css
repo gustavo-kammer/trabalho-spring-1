@@ -14,3 +14,32 @@
   scrollbar-width: thin;
 }
 .feed-filters__chips .tag--button { flex-shrink: 0; }
+
+.feed-tabs {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+.feed-tabs__tab {
+  margin-bottom: -1px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.feed-tabs__tab:hover { color: var(--color-text); }
+.feed-tabs__tab[aria-pressed='true'] {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+.feed-tabs__tab:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.feed-filters[hidden] { display: none; }

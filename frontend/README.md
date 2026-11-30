@@ -42,7 +42,7 @@ src/
 | Rota | Tela |
 |------|------|
 | `/login`, `/cadastro` | Entrar e criar conta |
-| `/` | Feed de receitas, com filtro por categoria (`?categoria=ITALIAN`) e busca |
+| `/` | Feed de receitas, com filtro por categoria (`?categoria=ITALIAN`) e busca. A aba **Para você** (`?aba=para-voce`) mostra recomendações personalizadas com o motivo de cada uma |
 | `/receitas/nova`, `/receitas/:id/editar` | Publicar e editar receita |
 | `/receitas/:id` | Detalhe com curtir, favoritar e comentários |
 | `/favoritos` | Receitas favoritadas |
