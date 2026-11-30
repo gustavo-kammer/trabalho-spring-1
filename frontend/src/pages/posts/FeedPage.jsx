@@ -9,6 +9,9 @@ import { CATEGORIES, categoryLabel, isCategory } from '../../constants/categorie
 import { useFetch } from '../../hooks/useFetch'
 import { normalize } from '../../utils/format'
 import './FeedPage.css'
+import ForYouFeed from './ForYouFeed'
+
+const FOR_YOU = 'para-voce'
 
 export default function FeedPage() {
   const { user } = useAuth()
@@ -18,10 +21,11 @@ export default function FeedPage() {
   // a categoria fica na URL (/?categoria=ITALIAN) para sobreviver ao recarregar e ao voltar
   const param = searchParams.get('categoria') ?? ''
   const category = isCategory(param) ? param : ''
+  const forYou = searchParams.get('aba') === FOR_YOU
 
   const { data: posts, loading, error, reload } = useFetch(
-    () => postsApi.list({ category: category || undefined }),
-    [category],
+    () => (forYou ? Promise.resolve(null) : postsApi.list({ category: category || undefined })),
+    [category, forYou],
   )
 
   const visiblePosts = useMemo(() => {
@@ -50,7 +54,26 @@ export default function FeedPage() {
         <Link to="/receitas/nova" className="btn btn--primary">Nova receita</Link>
       </div>
 
-      <div className="feed-filters">
+      <div className="feed-tabs" role="group" aria-label="Tipo de feed">
+        <button
+          type="button"
+          className="feed-tabs__tab"
+          aria-pressed={!forYou}
+          onClick={() => forYou && setSearchParams({})}
+        >
+          Todas
+        </button>
+        <button
+          type="button"
+          className="feed-tabs__tab"
+          aria-pressed={forYou}
+          onClick={() => setSearchParams({ aba: FOR_YOU })}
+        >
+          Para você
+        </button>
+      </div>
+
+      <div className="feed-filters" hidden={forYou}>
         <input
           type="search"
           className="search-input"
@@ -82,7 +105,9 @@ export default function FeedPage() {
         </div>
       </div>
 
-      {loading && !posts ? (
+      {forYou ? (
+        <ForYouFeed />
+      ) : loading && !posts ? (
         <Loading text="Carregando receitas..." />
       ) : error ? (
         <ErrorMessage error={error} onRetry={reload} />

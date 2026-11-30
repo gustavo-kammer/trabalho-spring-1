@@ -55,6 +55,27 @@
 
 .recipe-card__author { color: var(--color-text-muted); font-size: 0.9rem; }
 
+.recipe-card__reason {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+  padding: var(--space-2);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.recipe-card__reason-label {
+  color: var(--color-primary-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
 .recipe-card__meta {
   display: flex;
   flex-wrap: wrap;

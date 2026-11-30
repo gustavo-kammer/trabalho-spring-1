@@ -4,7 +4,7 @@ import CategoryTags from './CategoryTags'
 import RecipePhoto from './RecipePhoto'
 import './RecipeCard.css'
 
-export default function RecipeCard({ post }) {
+export default function RecipeCard({ post, recommendation }) {
   return (
     <Link to={`/receitas/${post.id}`} className="recipe-card">
       <div className="recipe-card__media">
@@ -14,6 +14,14 @@ export default function RecipeCard({ post }) {
         <h3 className="recipe-card__title">{post.title}</h3>
         <p className="recipe-card__author">por {fullName(post.author)}</p>
         <CategoryTags categories={post.categories} max={3} />
+        {recommendation?.reason && (
+          <p className="recipe-card__reason">
+            <span className="recipe-card__reason-label">
+              {recommendation.aiGenerated ? '✦ Sugestão da IA' : 'Por que sugerimos'}
+            </span>
+            {recommendation.reason}
+          </p>
+        )}
         <div className="recipe-card__meta">
           <span className="recipe-card__likes" aria-label={`${post.totalLikes} curtidas`}>
             ♥ {post.totalLikes}

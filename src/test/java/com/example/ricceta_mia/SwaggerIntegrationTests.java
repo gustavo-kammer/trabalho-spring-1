@@ -88,9 +88,10 @@ class SwaggerIntegrationTests {
                 "GET /posts/{postId}/comments", "POST /posts/{postId}/comments", "PUT /comments/{id}", "DELETE /comments/{id}",
                 "GET /posts/{postId}/likes", "POST /posts/{postId}/likes", "DELETE /posts/{postId}/likes",
                 "POST /posts/{postId}/favorites", "DELETE /posts/{postId}/favorites",
-                "POST /users/{userId}/follow", "DELETE /users/{userId}/follow", "GET /users/{userId}/followers", "GET /users/{userId}/following"
+                "POST /users/{userId}/follow", "DELETE /users/{userId}/follow", "GET /users/{userId}/followers", "GET /users/{userId}/following",
+                "GET /feed/recommendations"
         ), actual);
-        assertEquals(7, tags.size());
+        assertEquals(8, tags.size());
         JsonNode schemas = spec.path("components").path("schemas");
         assertFalse(schemas.has("JWTUserData"));
         assertFalse(schemas.path("UserResponse").path("properties").has("password"));
